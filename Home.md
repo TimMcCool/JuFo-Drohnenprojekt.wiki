@@ -1,0 +1,1 @@
+Im Wiki finden sich zustäzliche Inhalte, für die in der Langfassung kein Platz mehr war.
