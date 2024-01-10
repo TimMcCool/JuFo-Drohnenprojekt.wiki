@@ -1,4 +1,4 @@
-# Flugroute 1:
+# Flugroute 1
 
 | **Punkt** | **H / m**          | **Longitude** | **Latitude** |
 | --------- | ------------------ | ------------- | ------------ |
@@ -14,7 +14,7 @@
 
 ![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/0f2de290-31fb-4071-99ae-af011e942c7c)
 
-# Flugroute 2:
+# Flugroute 2
 
 | **Punkt** | **H / m**          | **Longitude**     | **Latitude**       |
 | --------- | ------------------ | ----------------- | ------------------ |
