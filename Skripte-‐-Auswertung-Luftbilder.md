@@ -83,3 +83,50 @@ Das zu verarbeitende Bild und der Parameter min_gr_gb_quot, für c ist der Wert 
 ![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/cda90564-68ba-4d5e-8543-8e3f6fa8bf8b)
 
 Im obigen Beispiel werden die Pixel, auf denen grüne Vegetation abgebildet ist, korrekt her-ausgefiltert; die entsprechenden Flächen sind in der ausgegebenen Grafik weiß eingefärbt.
+
+# Skript 3
+
+**Verwendetes Farbmodell:** RGB
+
+**Zweck:** Finden von grünen und braunen Vegetationsbereichen in Luftbildern, Bestimmen des Grünanteils / Braunanteils. Hierfür werden Pixel herausgefiltert, deren Farbtripel „nahe“ an gege¬be¬nen Referenz-Farbtripeln grüner bzw. brauner Vegetation liegen. Die „Nähe“  / „Ähn-lichkeit“ zweier Farbtripel wird hierbei durch die Berechnung des euklidischen Abstands zwi-schen den Farbtripeln bestimmt.
+
+## Eingabe
+
+Das Programm nimmt das zu verarbeitende Bild und als Parameter die Zahl max_distanz und die Liste farbtoene mit den gegebenen RGB-Referenz-Farbtripeln, die aus einer JSON-Datei eingelesen werden. Die Zahl max_distanz gibt dabei den maximalen euklidischen Abstand an, den zwei Farbtripel haben dürfen, um als „ähnlich“ zu gelten (mehr dazu unter Programmab-laufplan).
+Als Referenzfarbtöne können dem Programm sowohl Grüntöne von gesunder Vegetation als auch Brauntöne von verdorrter Vegetation gegeben werden.
+
+## Programmablaufplan
+
+Die Berechnung der euklidischen Abstände ist zeitaufwändig. Um die Evaluierungszeit des Programms zu begrenzen, wird das Eingabebild zunächst auf eine Breite von 200 Pixeln skaliert.
+
+![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/ee54fea0-8039-42ea-8bc3-9f94c3231571)
+
+Die Pixel des Bilds werden von Programm als dreidimensionales Array namens pix eingele-sen (Dimension 1 gibt die y-Koordinate des Pixels an, Dimension 2 gibt die x-Koordinate des Pixels an, Dimension 3 unterscheidet zwischen dem R, G und B Wert des Pixels).
+Dieses wird anschließend in ein zweidimensionales Array namens pix_flattened konvertiert, in dem die RGB-Farbtripel aller Pixel aneinandergereiht sind (Dimension 1 gibt den Index des Pixels im Array an, Dimension 2 unterscheidet zwischen dem R, G und B Wert).
+Zum Filtern der Pixel verwendet das Programm die pixel_in_farbbereich Funktion, die in einen separaten Programmablaufplan ausgelagert ist. Sie überprüft, ob ein Pixel irgendeinem der gegebenen Farbwerte „ähnelt“, indem sie die Abstände zwischen der Pixelfarbe und allen gegebenen Referenzfarbtönen berechnet. Wenn einer dieser Abstände kleiner ist als max_distanz, dann liegt der Pixel im Farbbereich.
+Mithilfe von Pythons eingebauter map Funktion wird pixel_in_farbbereich auf alle in pix_flattened gespeicherten Farbtripel angewandt. So wird das eindimensionale Array in_farbbereich erzeugt, das für jeden Pixel aus pix_flattened am entsprechenden Index angibt, ob er im Farbbereich liegt oder nicht. Ist also Element n aus in_farbbereich gleich False, dann liegt der Pixel, der im Array pix_flattened den Index n hat, nicht im Farbbereich.
+
+![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/d7c87c3e-9d80-4316-827a-edc27625b553)
+
+_Im obigen Bild ist der Programmablaufplan zurs pixel_in_farbbereich Funktion (die zu Skript 3 gehört). Die Funktion überprüft, ob das RGB-Farbtripel pixel_farbe einem der Referenz-Farbtöne bzw. Referenz-Farbtripel (die beiden Begriffe werden in der Dokumenta-tion synonym verwendet) ähnelt_
+
+**Laufzeitanalyse**: Die pixel_in_farbbereich Funktion iteriert über die Referenz-Farbtöne. Sie wird für jedes Bildpixel ausgeführt. Das Programm hat somit eine asymptotische Laufzeit von O(n*m); n = Anzahl Bildpixel; m = Anzahl der Referenz-Farbtöne
+
+## Festlegung der Parameter
+
+Um die Menge gegebener Referenz-Farbtöne für Skript 3 zu erhalten, werden zufällig ausge-wählte, über Wald aufgenommene Luftbilder aus den im Rahmen des Projekts aufgenom-menne Luftbildern mit Skript 1 ausgewertet. Etwa 150 Farben aus den Bildern werden mit einem Hilfsprogramm (Hilfsprogramm 1) ausgewählt und in den JSON-Dateien gruento-ne.json und brauntoene.json  gespeichert.
+Der Parameter max_distanz wird mit den Kalibrierungsbildern manuell durch Testen kalib-riert (Anpassung des Werts, bis das Programm möglichst optimale Werte ausgibt).
+
+## Erweiterung der Referenz-Farbtöne durch Ergänzen gefundener Farbwerte
+
+Ursprünglich war geplant, zur Optimierung der Referenzmenge gegebener Farbtöne die Aus-wertung mit Skript 3 mehrfach durchzuführen, und nach jedem Auswertungsschritt die Menge der Referenz-Farbtöne durch gefundene Farbtöne, die „nahe“ an den Referenz-Farbtönen lie-gen, zu ergänzen. Dies hat sich nach der Implementierung als nicht sinnvoll erweisen, da die Erweiterung der Referenzmenge gegebener Farbtöne in einigen Testfällen zu unerwünschten Ergebnissen geführt hat, bei denen unpassende Pixel fälschlicherweise als grün / braun klassi-fiziert wurden.
+
+## Beispielausgabe
+
+![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/f655874d-bbbc-4e91-b73b-282cc5a7bcb9)
+
+Die grünen Pixel werden im obigen Beispiel korrekt herausgefiltert. Wie bei der Betrachtung der Programmausgaben von Skript 1 bist 3 ins Auge fällt, weichen die Ergebnisse der Skripte für das obige Eingabebild leicht voneinander ab. Dies liegt daran, dass die Skripte andere Vorgehensweisen zum Auswerten der Bilder verwenden. Da die Abweichung nur sehr gering ist (weniger als zwei Prozentpunkte, bezogen auf die absoluten Prozentwerte), ist sie nicht problematisch.
+
+## Anwendbarkeit
+
+Durch Versuchen hat sich herausgestellt, dass Skript 3 nicht zur Auswertung des Grünanteils von über Wiesen aufgenommenen Luftbildern geeignet ist.
