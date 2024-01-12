@@ -49,3 +49,20 @@ Im obigen Beispiel werden die Pixel, auf denen grüne Vegetation abgebildet ist,
 ![image](https://github.com/TimMcCool/scratchattach/assets/53166177/0d2e3e77-2b38-44e0-b998-19bb938acbdc)
 
 Im obigen Beispiel werden die Pixel, auf denen braune Vegetation abgebildet ist, ebenfalls korrekt herausgefiltert; die entsprechenden Flächen sind in der ausgegebenen Grafik weiß eingefärbt.
+
+# Skript 2
+
+**Verwendetes Farbmodell:** RGB
+
+**Zweck:** Erkennen von grünen Vegetationsbereichen in Luftbildern zum Bestimmen des Grünanteils.
+Auch das RGB-Farbmodell kann hierfür verwendet werden. Im grünen HSV-Bereich (60 <= H <= 180) treffen folgende Aussagen auf die RGB-Farbtripel zu: G > R und G > B. Anders formuliert: G/R > 1 und G/B > 1. Es existiert folgender Zusammenhang zwischen den RGB-Werten und der Sättigung (S) und Helligkeit (V) eines Grüntons (siehe Abbildung):
+
+![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/5c1822d5-2b99-4d92-8c92-a4bb3c790cea)
+
+Zum Filtern grüner Vegetation wird ein Farbbereich aufgestellt, der sich durch das G/R- und G/B-Verhältnis bzw. über den Parameter min_gr_gb_quot definiert: Damit ein Pixel im durch min_gr_gb_quot definierten Farbbereich liegt, müssen für ihn die Bedingungen G/R > min_gr_gb_quot und G/B > min_gr_gb_quot gelten.
+Der durch min_gr_gb_quot = 1 definierte Farbbereich enthält folglich alle Grüntöne (also sowohl helle als auch dunkle und sowohl gesättigte als auch ungesättigte Grüntöne). Um den Farbbereich auf helle, gesättigte Grüntöne zu reduzieren, wird min_gr_gb_quot auf 1,05 er-höht. Dies sorgt dafür, dass gesättigte Grüntöne wie (201, 204, 200) jetzt nicht mehr Teil des Farbbereichs sind. Es sorgt allerdings auch dafür, dass dunkle Grüntöne wie (41, 43, 35) nicht mehr im Farbbereich liegen, obwohl sie eigentlich das Grün von Vegetation abbilden.
+Dieses Problem kann behoben werden, indem eine Konstante c mit einem Wert im Bereich [0;9] eingeführt wird, um die alle G-Werte erhöht werden, bevor G/R und G/B berechnet wird. Hierdurch werden vor allem dunkle Grüntöne Teil des Farbbereichs, da diese niedrigere R, G und B Werte haben als helle Grüntöne (s. obige Abbildung); das Erhöhen des G-Werts hat für dunkle Grüntöne also eine größere Auswirkung auf das G/R und das G/B Verhältnis.
+
+## Eingabe
+
+
