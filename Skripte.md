@@ -65,4 +65,21 @@ Dieses Problem kann behoben werden, indem eine Konstante c mit einem Wert im Ber
 
 ## Eingabe
 
+Das zu verarbeitende Bild und der Parameter min_gr_gb_quot, für c ist der Wert 3 fest ein-programmiert (Tests an Kalibrierungsbildern haben ergebn, dass 3 ein günstiger Wert für c ist).
 
+## Ausgabe
+
+-	Anteil der Pixel, die im durch min_gr_gb_quot definierten Farbbereich liegen (= Grünan-teil)
+-	Das verarbeitete Bild, auf dem alle im Farbbereich liegenden Pixel weiß eingefärbt sind
+
+## Programmablaufplan
+
+![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/26346c26-ad05-4d15-8bc1-ef9d6d237a20)
+
+**Laufzeitanalyse:** Das Skript hat eine konstante Laufzeit O(1), da keine for-Schleifen vorkommen. Es wird hier-bei davon ausgegangen, dass in Python eingebaute Funktionen sowie numpy-Funktion eine konstante Laufzeit haben.
+
+## Beispielausgabe
+
+![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/cda90564-68ba-4d5e-8543-8e3f6fa8bf8b)
+
+Im obigen Beispiel werden die Pixel, auf denen grüne Vegetation abgebildet ist, korrekt her-ausgefiltert; die entsprechenden Flächen sind in der ausgegebenen Grafik weiß eingefärbt.
