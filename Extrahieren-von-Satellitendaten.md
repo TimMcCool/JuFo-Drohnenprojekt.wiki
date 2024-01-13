@@ -1,9 +1,9 @@
-Der Sentinel-2 Satellit liefert für jeden Ort der Welt Daten zur Überwachung von Vegetation, Wasserbedeckung etc. und visualisiert diese in Kartendarstellungen, die auf der Webseite des Sentinel Hub öffentlich zugänglich sind [51]. Eine Suchfunktion ermöglicht es, die Karte an einer bestimmten Position (Longitude, Latitude) aufzurufen.
+Der Sentinel-2 Satellit liefert für jeden Ort der Welt Daten zur Überwachung von Vegetation, Wasserbedeckung etc. und visualisiert diese in Kartendarstellungen, die auf der Webseite des Sentinel Hub öffentlich zugänglich sind [25]. Eine Suchfunktion ermöglicht es, die Karte an einer bestimmten Position (Longitude, Latitude) aufzurufen.
 
 ![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/f7c63824-fc98-4fc3-8948-1d1eb58190e9)
 _Screenshot der Webseite des Sentinel Hub_
 
-Folgende für das Projekt interessante Kartendarstellungen werden bereitsgestellt [51]:
+Folgende für das Projekt interessante Kartendarstellungen werden bereitsgestellt [25]:
 -	Sichtbares Licht („True color composite“),
 -	Falschfarbenkomposition („False color composite“),
 -	Highlight Optimized Natural Color (lt. Webseite eine verbesserte Darstellung natürlicher Farben),
