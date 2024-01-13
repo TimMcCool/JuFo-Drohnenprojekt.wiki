@@ -31,4 +31,4 @@
 | K         | 279.71228000000002 | 8.534809034317732 | 48.891155971214175 |
 | L         | 278.39932299999998 | 8.534880029037595 | 48.891140967607498 |
 
-![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/0f2de290-31fb-4071-99ae-af011e942c7c)
+![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/e5de63b5-58cd-4925-b84d-a3fc04aaafa0)
