@@ -28,3 +28,7 @@ Im Schatten liegende Bereiche strahlen weniger Wärme ab und werden daher von Sk
 ![image](https://github.com/TimMcCool/JuFo-Drohnenprojekt/assets/53166177/fe7851d4-d556-4871-820c-9858870025ba)
 
 Bei den Datensätzen vom 22.10.2022 und vom 23.03.2023 konnten nur Skript 4 und Skript 6 zum Auswerten verwendet werden, da bei der Aufnahme der Wärmebilder der von der Farb-skala abgedeckte Temperaturbereich eingestellt wurde. Die Auswertungsergebnisse von Skript 4 und Skript 6 haben für diese Datensätze eine hohe Standardabweichung (ca. 30 %). Dies liegt daran, dass die Auswertung von solchen Wärmebildern nicht so präzise abläuft, da der Kontrast Unterschiede zwischen kalten und starken Bereichen auf den Wärmebildern nicht so deutlich ist.
+
+**Unrealistische Ergebnisse einzelner Skripte:**
+
+Teilweise kommt es vor, dass ein oder mehrere Skripte aus anderen Gründen nicht dazu in der Lage sind, ein realistisches Ergebnis für ein Bild zu ermitteln und ein falsches Ergebnis ermitteln, dass sich deutlich vom richtigen Ergebnis abhebt. Da i.d.R. nur ein Skript betroffen ist und die anderen Skripte ordnungsgemäß funktionieren, wird dieses falsche Ergebnis etwas ausgeglichen, dass in der Ergebnisdiskussion der Mittelwert über alle verwendeten Auswertungsmethoden verwendet wird.
